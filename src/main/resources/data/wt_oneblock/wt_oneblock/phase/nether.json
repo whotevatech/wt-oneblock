@@ -1,0 +1,108 @@
+{
+  "name": "The Nether",
+  "description": "Heat, fire and things that hate you.",
+  "length": 600,
+  "pool": [
+    {
+      "type": "block",
+      "block": "minecraft:netherrack",
+      "weight": 40
+    },
+    {
+      "type": "block",
+      "block": "minecraft:soul_sand",
+      "weight": 8
+    },
+    {
+      "type": "block",
+      "block": "minecraft:soul_soil",
+      "weight": 6
+    },
+    {
+      "type": "block",
+      "block": "minecraft:basalt",
+      "weight": 6
+    },
+    {
+      "type": "block",
+      "block": "minecraft:blackstone",
+      "weight": 6
+    },
+    {
+      "type": "block",
+      "block": "minecraft:magma_block",
+      "weight": 4
+    },
+    {
+      "type": "block",
+      "block": "minecraft:nether_quartz_ore",
+      "weight": 8
+    },
+    {
+      "type": "block",
+      "block": "minecraft:nether_gold_ore",
+      "weight": 6
+    },
+    {
+      "type": "block",
+      "block": "minecraft:glowstone",
+      "weight": 4
+    },
+    {
+      "type": "block",
+      "block": "minecraft:crimson_stem",
+      "weight": 4
+    },
+    {
+      "type": "block",
+      "block": "minecraft:warped_stem",
+      "weight": 4
+    },
+    {
+      "type": "block",
+      "block": "minecraft:nether_wart_block",
+      "weight": 3
+    },
+    {
+      "type": "block",
+      "block": "minecraft:obsidian",
+      "weight": 2
+    },
+    {
+      "type": "block",
+      "block": "minecraft:ancient_debris",
+      "weight": 1
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:blaze",
+      "weight": 2,
+      "count": 1
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:magma_cube",
+      "weight": 1,
+      "count": 1
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:piglin",
+      "weight": 1,
+      "count": 1
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:wither_skeleton",
+      "weight": 1,
+      "count": 1
+    },
+    {
+      "type": "chest",
+      "loot_table": "wt_oneblock:chests/nether",
+      "weight": 3,
+      "min": 2
+    }
+  ],
+  "end_reward": "wt_oneblock:chests/nether_reward"
+}

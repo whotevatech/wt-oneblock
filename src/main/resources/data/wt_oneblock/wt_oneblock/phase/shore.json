@@ -1,0 +1,94 @@
+{
+  "name": "The Shore",
+  "description": "Sand, water and creatures of the deep.",
+  "length": 450,
+  "pool": [
+    {
+      "type": "block",
+      "block": "minecraft:sand",
+      "weight": 30
+    },
+    {
+      "type": "block",
+      "block": "minecraft:sandstone",
+      "weight": 10
+    },
+    {
+      "type": "block",
+      "block": "minecraft:gravel",
+      "weight": 6
+    },
+    {
+      "type": "block",
+      "block": "minecraft:clay",
+      "weight": 6
+    },
+    {
+      "type": "block",
+      "block": "minecraft:prismarine",
+      "weight": 6
+    },
+    {
+      "type": "block",
+      "block": "minecraft:dark_prismarine",
+      "weight": 3
+    },
+    {
+      "type": "block",
+      "block": "minecraft:sea_lantern",
+      "weight": 2
+    },
+    {
+      "type": "block",
+      "block": "minecraft:tube_coral_block",
+      "weight": 2
+    },
+    {
+      "type": "block",
+      "block": "minecraft:brain_coral_block",
+      "weight": 2
+    },
+    {
+      "type": "block",
+      "block": "minecraft:sponge",
+      "weight": 1,
+      "max": 2
+    },
+    {
+      "type": "block",
+      "block": "minecraft:emerald_ore",
+      "weight": 2
+    },
+    {
+      "type": "suspicious",
+      "block": "minecraft:suspicious_sand",
+      "loot_table": "wt_oneblock:chests/shore",
+      "weight": 2
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:turtle",
+      "weight": 1,
+      "count": 1
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:drowned",
+      "weight": 2,
+      "count": 1
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:axolotl",
+      "weight": 1,
+      "count": 1
+    },
+    {
+      "type": "chest",
+      "loot_table": "wt_oneblock:chests/shore",
+      "weight": 3,
+      "min": 2
+    }
+  ],
+  "end_reward": "wt_oneblock:chests/shore_reward"
+}

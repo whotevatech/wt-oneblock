@@ -1,0 +1,82 @@
+{
+  "name": "The End",
+  "description": "The void looks back. This phase goes on forever.",
+  "length": 800,
+  "pool": [
+    {
+      "type": "block",
+      "block": "minecraft:end_stone",
+      "weight": 50
+    },
+    {
+      "type": "block",
+      "block": "minecraft:end_stone_bricks",
+      "weight": 6
+    },
+    {
+      "type": "block",
+      "block": "minecraft:purpur_block",
+      "weight": 6
+    },
+    {
+      "type": "block",
+      "block": "minecraft:obsidian",
+      "weight": 4
+    },
+    {
+      "type": "block",
+      "block": "minecraft:chorus_flower",
+      "weight": 2
+    },
+    {
+      "type": "block",
+      "block": "minecraft:stone",
+      "weight": 10
+    },
+    {
+      "type": "block",
+      "block": "minecraft:iron_ore",
+      "weight": 6
+    },
+    {
+      "type": "block",
+      "block": "minecraft:diamond_ore",
+      "weight": 2
+    },
+    {
+      "type": "block",
+      "block": "minecraft:grass_block",
+      "weight": 8
+    },
+    {
+      "type": "block",
+      "block": "minecraft:oak_log",
+      "weight": 6
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:enderman",
+      "weight": 2,
+      "count": 1
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:shulker",
+      "weight": 1,
+      "count": 1
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:endermite",
+      "weight": 1,
+      "count": 1
+    },
+    {
+      "type": "chest",
+      "loot_table": "wt_oneblock:chests/end",
+      "weight": 3,
+      "min": 2
+    }
+  ],
+  "end_reward": "wt_oneblock:chests/end_reward"
+}

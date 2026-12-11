@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+issueTrackerURL="https://github.com/whotevatech/wt-oneblock/issues"
+
+[[mods]]
+modId="wt_oneblock"
+version="0.1.0-beta.1"
+displayName="WT OneBlock"
+authors="WT Network"
+description='''A single block that keeps coming back. Data-driven phases, weighted blocks, chests, mobs and phase rewards - built for skyblock packs.'''
+
+[[dependencies.wt_oneblock]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.209,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.wt_oneblock]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

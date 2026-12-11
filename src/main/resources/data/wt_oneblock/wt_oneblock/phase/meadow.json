@@ -1,0 +1,100 @@
+{
+  "name": "The Meadow",
+  "description": "Grass, flowers and your first trees.",
+  "length": 120,
+  "first": [
+    {
+      "type": "block",
+      "block": "minecraft:grass_block",
+      "weight": 10
+    },
+    {
+      "type": "block",
+      "block": "minecraft:oak_log",
+      "weight": 10
+    },
+    {
+      "type": "chest",
+      "loot_table": "wt_oneblock:chests/meadow",
+      "weight": 1
+    }
+  ],
+  "pool": [
+    {
+      "type": "block",
+      "block": "minecraft:grass_block",
+      "weight": 30
+    },
+    {
+      "type": "block",
+      "block": "minecraft:dirt",
+      "weight": 20
+    },
+    {
+      "type": "block",
+      "block": "minecraft:oak_log",
+      "weight": 14
+    },
+    {
+      "type": "block",
+      "block": "minecraft:birch_log",
+      "weight": 6
+    },
+    {
+      "type": "block",
+      "block": "minecraft:oak_leaves",
+      "weight": 6
+    },
+    {
+      "type": "block",
+      "block": "minecraft:moss_block",
+      "weight": 4
+    },
+    {
+      "type": "block",
+      "block": "minecraft:clay",
+      "weight": 3
+    },
+    {
+      "type": "block",
+      "block": "minecraft:pumpkin",
+      "weight": 2
+    },
+    {
+      "type": "block",
+      "block": "minecraft:melon",
+      "weight": 2
+    },
+    {
+      "type": "block",
+      "block": "minecraft:bee_nest",
+      "weight": 1,
+      "max": 1
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:sheep",
+      "weight": 2,
+      "count": 1
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:chicken",
+      "weight": 2,
+      "count": 1
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:pig",
+      "weight": 1,
+      "count": 1
+    },
+    {
+      "type": "chest",
+      "loot_table": "wt_oneblock:chests/meadow",
+      "weight": 3,
+      "min": 2
+    }
+  ],
+  "end_reward": "wt_oneblock:chests/meadow_reward"
+}

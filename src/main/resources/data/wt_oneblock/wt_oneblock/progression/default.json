@@ -1,0 +1,11 @@
+{
+  "priority": 0,
+  "phases": [
+    "wt_oneblock:meadow",
+    "wt_oneblock:woods",
+    "wt_oneblock:caves",
+    "wt_oneblock:shore",
+    "wt_oneblock:nether",
+    "wt_oneblock:end"
+  ]
+}

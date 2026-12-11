@@ -1,0 +1,103 @@
+{
+  "name": "The Caves",
+  "description": "Stone, ore and the dark under the island.",
+  "length": 450,
+  "pool": [
+    {
+      "type": "block",
+      "block": "minecraft:stone",
+      "weight": 40
+    },
+    {
+      "type": "block",
+      "block": "minecraft:andesite",
+      "weight": 8
+    },
+    {
+      "type": "block",
+      "block": "minecraft:diorite",
+      "weight": 8
+    },
+    {
+      "type": "block",
+      "block": "minecraft:granite",
+      "weight": 8
+    },
+    {
+      "type": "block",
+      "block": "minecraft:tuff",
+      "weight": 6
+    },
+    {
+      "type": "block",
+      "block": "minecraft:gravel",
+      "weight": 6
+    },
+    {
+      "type": "block",
+      "block": "minecraft:coal_ore",
+      "weight": 12
+    },
+    {
+      "type": "block",
+      "block": "minecraft:copper_ore",
+      "weight": 8
+    },
+    {
+      "type": "block",
+      "block": "minecraft:iron_ore",
+      "weight": 9
+    },
+    {
+      "type": "block",
+      "block": "minecraft:gold_ore",
+      "weight": 4
+    },
+    {
+      "type": "block",
+      "block": "minecraft:redstone_ore",
+      "weight": 4
+    },
+    {
+      "type": "block",
+      "block": "minecraft:lapis_ore",
+      "weight": 3
+    },
+    {
+      "type": "block",
+      "block": "minecraft:diamond_ore",
+      "weight": 1
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:zombie",
+      "weight": 2,
+      "count": 1
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:skeleton",
+      "weight": 2,
+      "count": 1
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:creeper",
+      "weight": 1,
+      "count": 1
+    },
+    {
+      "type": "mob",
+      "entity": "minecraft:cave_spider",
+      "weight": 1,
+      "count": 1
+    },
+    {
+      "type": "chest",
+      "loot_table": "wt_oneblock:chests/caves",
+      "weight": 3,
+      "min": 2
+    }
+  ],
+  "end_reward": "wt_oneblock:chests/caves_reward"
+}

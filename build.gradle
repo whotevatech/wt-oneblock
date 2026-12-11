@@ -1,0 +1,17 @@
+plugins { id 'java-library'; id 'net.neoforged.moddev' version '2.0.148' }
+version = '0.1.0-beta.1'
+group = 'net.wtworkshop'
+base { archivesName = 'wt-oneblock' }
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) }; withSourcesJar() }
+neoForge {
+  version = '21.1.268'
+  runs {
+    configureEach { if(project.hasProperty('packRunDir')) gameDirectory = file(project.property('packRunDir')) }
+    gameTestServer { type = "gameTestServer"; jvmArgument "-Xmx4G"; systemProperty "neoforge.enabledGameTestNamespaces", "wt_oneblock"; if(project.hasProperty("legacyTestFile")) systemProperty "wt_oneblock.legacyTestFile", project.property("legacyTestFile") }
+    client { client() }
+    server { server(); programArgument '--nogui' }
+  }
+  mods { wt_oneblock { sourceSet sourceSets.main } }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('jar') { exclude('net/wtworkshop/oneblock/gametest/**'); exclude('data/wt_oneblock/structure/**'); from('LICENSE') }

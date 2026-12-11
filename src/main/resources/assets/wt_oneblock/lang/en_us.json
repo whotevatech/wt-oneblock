@@ -1,0 +1,13 @@
+{
+  "block.wt_oneblock.core": "OneBlock Core",
+  "message.wt_oneblock.phase": "New phase: %s",
+  "message.wt_oneblock.progress": "%s  %s / %s",
+  "message.wt_oneblock.progress_endless": "%s  (%s broken)",
+  "commands.wt_oneblock.none_near": "There's no OneBlock within 64 blocks.",
+  "commands.wt_oneblock.no_phase": "That phase doesn't exist, or no progression is loaded.",
+  "commands.wt_oneblock.created": "Started a OneBlock at %s",
+  "commands.wt_oneblock.removed": "Stopped tracking the OneBlock at %s",
+  "commands.wt_oneblock.set_phase": "OneBlock moved to %s",
+  "commands.wt_oneblock.info": "OneBlock at %s - phase %s/%s: %s - %s / %s (%s broken in total)",
+  "commands.wt_oneblock.list": "%s OneBlock(s):"
+}
