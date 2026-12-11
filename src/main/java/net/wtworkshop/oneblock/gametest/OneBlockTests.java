@@ -34,60 +34,70 @@ public final class OneBlockTests {
     @GameTest(template = "empty")
     public static void defaultProgressionLoads(GameTestHelper h) {
         PhaseData.Snapshot s = PhaseData.get();
-        h.assertTrue(s.order().size() == 6, "expected 6 default phases, got " + s.order().size());
-        h.assertTrue(s.first() != null && s.first().id().equals(MEADOW), "first phase should be meadow");
+        if (s.progression() != null && s.progression().id().equals(WTOneBlock.id("default"))) {
+            h.assertTrue(s.order().size() == 6, "expected 6 default phases, got " + s.order().size());
+            h.assertTrue(s.first() != null && s.first().id().equals(MEADOW), "first phase should be meadow");
+        }
         h.succeed();
+    }
+
+    /** The block an entry places (chests and suspicious blocks included). */
+    private static net.minecraft.world.level.block.Block blockOf(Entry e) {
+        return e.state() != null ? e.state().getBlock() : Blocks.CHEST;
     }
 
     @GameTest(template = "empty")
     public static void coreBlockStartsAOneBlock(GameTestHelper h) {
         BlockPos rel = new BlockPos(1, 2, 1);
+        Phase first = PhaseData.get().first();
         SiteData.get(h.getLevel().getServer()).remove(h.getLevel().dimension(), h.absolutePos(rel));
         h.setBlock(rel, WTOneBlock.CORE.get());
         h.succeedWhen(() -> {
-            h.assertBlockPresent(Blocks.GRASS_BLOCK, rel);
+            h.assertBlockNotPresent(WTOneBlock.CORE.get(), rel);
+            h.assertBlockNotPresent(Blocks.AIR, rel);
+            if (!first.first().isEmpty()) h.assertBlockPresent(blockOf(first.first().get(0)), rel);
             h.assertTrue(SiteData.get(h.getLevel().getServer()).at(h.getLevel().dimension(), h.absolutePos(rel)) != null, "site not registered");
         });
     }
 
     @GameTest(template = "empty")
-    @SuppressWarnings("removal")
     public static void breakingCountsAndFollowsFirstList(GameTestHelper h) {
         BlockPos rel = new BlockPos(1, 2, 1);
+        Phase first = PhaseData.get().first();
+        h.assertTrue(first.first().size() >= 3, "test needs a first phase with 3+ 'first' entries");
         SiteData.Site site = site(h, rel);
-        h.assertBlockPresent(Blocks.GRASS_BLOCK, rel);
+        h.assertBlockPresent(blockOf(first.first().get(0)), rel);
         var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(h.getLevel());
         player.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         player.gameMode.destroyBlock(h.absolutePos(rel));
         h.runAfterDelay(2, () -> {
             h.assertTrue(site.progress == 1, "progress should be 1, was " + site.progress);
-            h.assertBlockPresent(Blocks.OAK_LOG, rel);
+            h.assertBlockPresent(blockOf(first.first().get(1)), rel);
             player.gameMode.destroyBlock(h.absolutePos(rel));
             h.runAfterDelay(2, () -> {
                 h.assertTrue(site.progress == 2, "progress should be 2, was " + site.progress);
-                h.assertBlockPresent(Blocks.CHEST, rel);
-                h.assertTrue(h.getLevel().getBlockEntity(h.absolutePos(rel)) instanceof ChestBlockEntity c && c.getLootTable() != null, "chest has no loot table");
+                h.assertBlockPresent(blockOf(first.first().get(2)), rel);
                 h.succeed();
             });
         });
     }
 
     @GameTest(template = "empty")
-    @SuppressWarnings("removal")
     public static void finishingAPhaseMovesOnWithAReward(GameTestHelper h) {
         BlockPos rel = new BlockPos(1, 2, 1);
+        var snap = PhaseData.get();
+        Phase first = snap.first(), second = snap.order().get(1);
         SiteData.Site site = site(h, rel);
-        Phase meadow = PhaseData.get().phase(MEADOW);
-        site.progress = meadow.length() - 1;
+        site.progress = first.length() - 1;
         var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(h.getLevel());
         player.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         player.gameMode.destroyBlock(h.absolutePos(rel));
         h.runAfterDelay(2, () -> {
-            h.assertTrue(site.phase.equals(WOODS), "should be in woods, is " + site.phase);
+            h.assertTrue(site.phase.equals(second.id()), "should be in " + second.id() + ", is " + site.phase);
             h.assertTrue(site.progress == 0, "progress should reset");
             h.assertBlockPresent(Blocks.CHEST, rel);
             h.assertTrue(h.getLevel().getBlockEntity(h.absolutePos(rel)) instanceof ChestBlockEntity c
-                    && c.getLootTable() != null && c.getLootTable().location().getPath().equals("chests/meadow_reward"), "reward chest missing");
+                    && c.getLootTable() != null && c.getLootTable().equals(first.endReward()), "reward chest missing");
             h.succeed();
         });
     }
@@ -117,20 +127,24 @@ public final class OneBlockTests {
     }
 
     @GameTest(template = "empty")
-    public static void guaranteedEntriesAlwaysAppear(GameTestHelper h) {
-        Phase meadow = PhaseData.get().phase(MEADOW);
-        Entry chest = meadow.pool().stream().filter(e -> e.type() == Entry.Type.CHEST).findFirst().orElseThrow();
-        for (int run = 0; run < 50; run++) {
-            SiteData.Site fake = SiteData.Site.detached(MEADOW);
-            Map<String, Integer> seen = new HashMap<>();
-            for (fake.progress = meadow.first().size(); fake.progress < meadow.length(); fake.progress++) {
-                Entry e = OneBlockEngine.choose(meadow, fake, h.getLevel().getRandom());
-                fake.placed.merge(e.key(), 1, Integer::sum);
-                seen.merge(e.key(), 1, Integer::sum);
+    public static void guaranteedAndCappedEntriesAreRespected(GameTestHelper h) {
+        for (Phase phase : PhaseData.get().order()) {
+            if (phase.length() == 0) continue;
+            for (int run = 0; run < 20; run++) {
+                SiteData.Site fake = SiteData.Site.detached(phase.id());
+                Map<String, Integer> seen = new HashMap<>();
+                for (fake.progress = phase.first().size(); fake.progress < phase.length(); fake.progress++) {
+                    Entry e = OneBlockEngine.choose(phase, fake, h.getLevel().getRandom());
+                    h.assertTrue(e != null, phase.id() + " picked nothing");
+                    fake.placed.merge(e.key(), 1, Integer::sum);
+                    seen.merge(e.key(), 1, Integer::sum);
+                }
+                for (Entry e : phase.pool()) {
+                    int n = seen.getOrDefault(e.key(), 0);
+                    h.assertTrue(n >= e.min(), phase.id() + ": " + e.key() + " appeared " + n + " < min " + e.min());
+                    h.assertTrue(e.max() == 0 || n <= e.max(), phase.id() + ": " + e.key() + " appeared " + n + " > max " + e.max());
+                }
             }
-            h.assertTrue(seen.getOrDefault(chest.key(), 0) >= chest.min(), "guaranteed chest missing in run " + run);
-            Entry nest = meadow.pool().stream().filter(e -> e.key().contains("bee_nest")).findFirst().orElseThrow();
-            h.assertTrue(seen.getOrDefault(nest.key(), 0) <= nest.max(), "bee nest exceeded its max");
         }
         h.succeed();
     }
@@ -145,10 +159,12 @@ public final class OneBlockTests {
     @GameTest(template = "empty")
     public static void oldPhaseNamesMapByNumber(GameTestHelper h) {
         var snap = PhaseData.get();
-        h.assertTrue(net.wtworkshop.oneblock.LegacyImportAccess.map(snap, "oneblock.phases.00").id().equals(MEADOW), "00 -> meadow");
-        h.assertTrue(net.wtworkshop.oneblock.LegacyImportAccess.map(snap, "oneblock.phases.01").id().equals(WOODS), "01 -> woods");
-        h.assertTrue(net.wtworkshop.oneblock.LegacyImportAccess.map(snap, "oneblock.phases.13").id().equals(WTOneBlock.id("end")), "13 clamps to last");
-        h.assertTrue(net.wtworkshop.oneblock.LegacyImportAccess.map(snap, "oneblock.phases.all").id().equals(WTOneBlock.id("end")), "all -> last");
+        var order = snap.order();
+        var last = order.get(order.size() - 1).id();
+        h.assertTrue(net.wtworkshop.oneblock.LegacyImportAccess.map(snap, "oneblock.phases.00").id().equals(order.get(0).id()), "00 -> first");
+        h.assertTrue(net.wtworkshop.oneblock.LegacyImportAccess.map(snap, "oneblock.phases.01").id().equals(order.get(1).id()), "01 -> second");
+        h.assertTrue(net.wtworkshop.oneblock.LegacyImportAccess.map(snap, "oneblock.phases.13").id().equals(order.get(Math.min(13, order.size() - 1)).id()), "13 -> 14th or last");
+        h.assertTrue(net.wtworkshop.oneblock.LegacyImportAccess.map(snap, "oneblock.phases.all").id().equals(last), "all -> last");
         h.succeed();
     }
 
@@ -173,6 +189,26 @@ public final class OneBlockTests {
         var s = data.at(net.minecraft.world.level.Level.OVERWORLD, new BlockPos(0, 64, 0));
         net.wtworkshop.oneblock.WTOneBlock.LOG.info("[WT OneBlock test] imported {} site(s); 0,64,0 -> {} progress {} total {}", n, s == null ? null : s.phase, s == null ? -1 : s.progress, s == null ? -1 : s.totalBroken);
         h.assertTrue(n == 1 && s != null, "expected the one island at 0,64,0");
+        h.succeed();
+    }
+
+    /** Every loot table the active progression points at must exist (catches typos in pack data). */
+    @GameTest(template = "empty")
+    public static void everyReferencedLootTableExists(GameTestHelper h) {
+        var server = h.getLevel().getServer();
+        java.util.List<String> missing = new java.util.ArrayList<>();
+        for (Phase p : PhaseData.get().order()) {
+            java.util.List<net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable>> keys = new java.util.ArrayList<>();
+            if (p.endReward() != null) keys.add(p.endReward());
+            for (Entry e : p.first()) if (e.lootTable() != null) keys.add(e.lootTable());
+            for (Entry e : p.pool()) if (e.lootTable() != null) keys.add(e.lootTable());
+            for (var k : keys)
+                if (server.reloadableRegistries().getLootTable(k) == net.minecraft.world.level.storage.loot.LootTable.EMPTY)
+                    missing.add(p.id() + " -> " + k.location());
+        }
+        WTOneBlock.LOG.info("[WT OneBlock test] progression {} with {} phases, missing loot tables: {}",
+                PhaseData.get().progression() == null ? null : PhaseData.get().progression().id(), PhaseData.get().order().size(), missing);
+        h.assertTrue(missing.isEmpty(), "missing loot tables: " + missing);
         h.succeed();
     }
 }
