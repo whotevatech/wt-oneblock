@@ -213,7 +213,7 @@ public final class OneBlockEngine {
         level.playSound(null, site.pos, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 1f, 1.2f);
     }
 
-    static void progressBar(ServerPlayer player, SiteData.Site site, @Nullable Phase phase) {
+    public static void progressBar(ServerPlayer player, SiteData.Site site, @Nullable Phase phase) {
         if (phase == null) return;
         Component msg = phase.length() > 0
                 ? Component.translatable("message.wt_oneblock.progress", phase.name(), site.progress, phase.length())

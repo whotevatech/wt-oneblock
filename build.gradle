@@ -8,7 +8,7 @@ neoForge {
   runs {
     configureEach { if(project.hasProperty('packRunDir')) gameDirectory = file(project.property('packRunDir')) }
     gameTestServer { type = "gameTestServer"; jvmArgument "-Xmx4G"; systemProperty "neoforge.enabledGameTestNamespaces", "wt_oneblock"; if(project.hasProperty("legacyTestFile")) systemProperty "wt_oneblock.legacyTestFile", project.property("legacyTestFile") }
-    client { client() }
+    client { client(); if(project.hasProperty('captureDir')) { systemProperty 'wt_oneblock.capture', project.property('captureDir'); programArguments.addAll '--width', '1600', '--height', '900' } }
     server { server(); programArgument '--nogui' }
   }
   mods { wt_oneblock { sourceSet sourceSets.main } }
